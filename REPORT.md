@@ -7,11 +7,9 @@
 
 ## 2. Test execution times
 
-Fill in the actual times shown by your local Maven test output and the Playwright API test output:
-
-- Unit tests: ______ seconds.
-- API tests: ______ seconds.
-- The faster level was: ______.
+- Unit tests: 0.746 seconds.
+- API tests: 0.373 seconds.
+- The faster level was: API Testing.
 
 ## 3. Why were these two testing levels selected?
 
@@ -27,4 +25,4 @@ The GitHub Actions workflow sets up Java 25 and Node.js, installs the Playwright
 
 ## 6. A failure observed during testing
 
-After running the tests, describe one failure you actually observed, what caused it, and how you resolved it: ____________________.
+I intentionally changed the order creation response status from 201 Created to 200 OK in the OrderController. The API test `valid order returns 201 with an id, status, and correct total` failed because it expected status code 201. I fixed the issue by changing the response status back to 201 Created. After pushing the fix, the GitHub Actions workflow passed successfully.
