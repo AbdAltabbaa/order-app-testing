@@ -53,3 +53,32 @@ Example request body:
 - A 10% discount applies when the subtotal is greater than 100.
 
 Read those rules carefully before writing your tests.
+
+## Run tests separately
+
+### Unit tests
+
+Run the JUnit and Mockito tests:
+
+```bash
+cd backend
+mvn test
+```
+
+### API tests
+
+Make sure the Spring Boot backend is running on port 8080, then run:
+
+```bash
+cd e2e
+npm run test:api
+```
+
+### UI tests
+
+Make sure the Spring Boot backend is running on port 8080, then run:
+
+```bash
+cd e2e
+npm run test:ui
+```
